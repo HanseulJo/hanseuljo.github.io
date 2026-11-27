@@ -19,7 +19,7 @@ form {
     margin-bottom: 5px * 2;
     margin-inline-start: -7px;
     padding: 0;
-    color: $text-color;
+    color: var(--theme-text);
     border: 0;
     white-space: normal;
   }
@@ -58,7 +58,7 @@ textarea {
 label {
   display: block;
   margin-bottom: 0.25em;
-  color: $text-color;
+  color: var(--theme-text);
   cursor: pointer;
 
   small {
@@ -79,8 +79,8 @@ select {
   width: 100%;
   padding: 0.25em;
   margin-bottom: 0.5em;
-  color: $text-color;
-  background-color: $background-color;
+  color: var(--theme-text);
+  background-color: var(--theme-background);
   border: $border-color;
   border-radius: $border-radius;
   box-shadow: $box-shadow;
@@ -138,7 +138,7 @@ input[type="submit"] {
 
 select {
   width: auto;
-  background-color: #fff;
+  background-color: var(--theme-surface);
 }
 
 select[multiple],
@@ -226,7 +226,7 @@ select:focus {
 
 .help-block,
 .help-inline {
-  color: $muted-text-color;
+  color: var(--theme-muted);
 }
 
 .help-block {

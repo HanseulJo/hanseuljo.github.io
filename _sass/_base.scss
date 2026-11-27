@@ -14,7 +14,7 @@ body {
   margin: 0;
   padding: 0;
   padding-bottom: 10em;
-  color: $text-color;
+  color: var(--theme-text);
   font-family: $global-font-family;
   line-height: 1.5;
 
@@ -73,7 +73,7 @@ p {
 u,
 ins {
   text-decoration: none;
-  border-bottom: 1px solid $text-color;
+  border-bottom: 1px solid var(--theme-text);
   a {
     color: inherit;
   }
@@ -104,7 +104,7 @@ abbr[title],
 abbr[data-original-title] {
   text-decoration: none;
   cursor: help;
-  border-bottom: 1px dotted $text-color;
+  border-bottom: 1px dotted var(--theme-text);
 }
 
 /* blockquotes */
@@ -134,12 +134,12 @@ a {
   }
 
   &:visited {
-    color: $link-color-visited;
+    color: var(--theme-link-visited);
   }
 
   &:hover,
   &:active {
-    color: $link-color-hover;
+    color: var(--theme-link-hover);
     outline: 0;
   }
 }
@@ -190,7 +190,7 @@ hr {
   display: block;
   margin: 1em 0;
   border: 0;
-  border-top: 1px solid $border-color;
+  border-top: 1px solid var(--theme-rule);
 }
 
 /* lists */
@@ -269,7 +269,7 @@ figure {
 
 figcaption {
   margin-bottom: 0.5em;
-  color: $muted-text-color;
+  color: var(--theme-muted);
   font-family: $caption-font-family;
   font-size: $type-size-6;
 
@@ -278,7 +278,7 @@ figcaption {
     transition: $global-transition;
 
     &:hover {
-      color: $link-color-hover;
+      color: var(--theme-link-hover);
     }
   }
 }

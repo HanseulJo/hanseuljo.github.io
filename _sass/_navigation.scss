@@ -84,11 +84,11 @@
       text-align: center;
       text-decoration: none;
       color: mix(#fff, $gray, 25%);
-      border: 1px solid $light-gray;
+      border: 1px solid var(--theme-table-rule);
       border-radius: 0;
 
       &:hover {
-        color: $link-color-hover;
+        color: var(--theme-link-hover);
       }
 
       &.current {
@@ -131,12 +131,12 @@
     font-weight: bold;
     text-align: center;
     text-decoration: none;
-    color: mix(#fff, $gray, 50%);
-    border: 1px solid $light-gray;
+    color: var(--theme-pagination-text);
+    border: 1px solid var(--theme-table-rule);
     border-radius: $border-radius;
 
     &:hover {
-      color: $link-color-hover;
+      color: var(--theme-link-hover);
     }
 
     &:first-child {
@@ -164,7 +164,7 @@
 .page__comments + .pagination {
   margin-top: 2em;
   padding-top: 2em;
-  border-top: 1px solid $border-color;
+  border-top: 1px solid var(--theme-rule);
 }
 
 
@@ -361,7 +361,7 @@
   font-size: $type-size-6;
   font-weight: bold;
   text-transform: uppercase;
-  border-bottom: 1px solid $border-color;
+  border-bottom: 1px solid var(--theme-rule);
 }
 
 
@@ -371,9 +371,9 @@
 
 .toc {
   font-family: $sans-serif-narrow;
-  color: $gray;
-  background-color: #fff;
-  border: 1px solid $border-color;
+  color: var(--theme-nav-muted);
+  background-color: var(--theme-surface);
+  border: 1px solid var(--theme-rule);
   border-radius: $border-radius;
   -webkit-box-shadow: $box-shadow;
   box-shadow: $box-shadow;
@@ -406,14 +406,14 @@
   a {
     display: block;
     padding: 0.25rem 0.75rem;
-    color: $gray;
+    color: var(--theme-nav-muted);
     font-size: $type-size-5;
     font-weight: bold;
     line-height: 1.5;
-    border-bottom: 1px solid $border-color;
+    border-bottom: 1px solid var(--theme-rule);
 
     &:hover {
-      color: $text-color;
+      color: var(--theme-text);
     }
   }
 

@@ -92,8 +92,7 @@ if (publicationCloud) {
   });
   resizeObserver.observe(tagList);
   for (const tag of tagList.children) {
-    const hue = Math.floor(Math.random() * 360);
-    tag.style.setProperty('--topic-color', `hsl(${hue}, 55%, 27%)`);
+    tag.style.setProperty('--topic-hue', Math.floor(Math.random() * 360));
     resizeObserver.observe(tag);
   }
 }

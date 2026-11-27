@@ -1,5 +1,5 @@
 <header class="site-header">
-  <nav id="site-nav" class="site-header__inner" aria-label="Primary">
+  <nav class="site-header__inner" aria-label="Primary">
     <a class="site-name" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.author.name }}</a>
     <ul class="site-nav">
       {% for link in site.data.navigation.main %}
@@ -16,5 +16,8 @@
         <li><a href="{{ link.url | relative_url }}"{% if current %} aria-current="{% if page.url == link.url %}page{% else %}true{% endif %}"{% endif %}>{{ link.title }}</a></li>
       {% endfor %}
     </ul>
+    <button type="button" id="site-theme" class="site-theme" aria-label="Change theme" hidden>
+      <i class="fas fa-desktop" aria-hidden="true"></i>
+    </button>
   </nav>
 </header>

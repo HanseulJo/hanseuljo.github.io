@@ -13,6 +13,78 @@
 
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+
+  (() => {
+    const root = document.documentElement;
+    const key = 'site-color-theme';
+    const themes = {
+      auto: { label: 'Auto', icon: 'fa-desktop' },
+      light: { label: 'Light', icon: 'fa-sun' },
+      dark: { label: 'Dark', icon: 'fa-moon' }
+    };
+    const navigation = performance.getEntriesByType('navigation')[0];
+    let active = readTheme(navigation?.type === 'reload');
+
+    function readTheme(reset = false) {
+      try {
+        if (reset) sessionStorage.removeItem(key);
+        const saved = sessionStorage.getItem(key);
+        if (saved === 'light' || saved === 'dark') return saved;
+      } catch {
+        /* Auto still follows the system when storage is unavailable. */
+      }
+      return 'auto';
+    }
+
+    function applyTheme() {
+      if (active === 'auto') delete root.dataset.theme;
+      else root.dataset.theme = active;
+    }
+
+    applyTheme();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const button = document.getElementById('site-theme');
+      if (!button) return;
+
+      const icon = button.querySelector('i');
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function nextTheme() {
+        const isDark = active === 'auto' ? systemDark.matches : active === 'dark';
+        return isDark ? 'light' : 'dark';
+      }
+
+      function updateButton() {
+        const theme = themes[active];
+        const label = 'Theme: ' + theme.label + '. Switch to ' + themes[nextTheme()].label + '.';
+        button.setAttribute('aria-label', label);
+        button.title = label;
+        icon.className = 'fas ' + theme.icon;
+      }
+
+      updateButton();
+      button.addEventListener('click', () => {
+        active = nextTheme();
+        applyTheme();
+        updateButton();
+
+        try {
+          sessionStorage.setItem(key, active);
+        } catch {
+          /* Keep the selected theme for this page. */
+        }
+      });
+      systemDark.addEventListener('change', updateButton);
+      window.addEventListener('pageshow', event => {
+        if (!event.persisted) return;
+        active = readTheme();
+        applyTheme();
+        updateButton();
+      });
+      button.hidden = false;
+    });
+  })();
 </script>
 
 <!-- For all browsers -->

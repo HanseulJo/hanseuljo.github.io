@@ -590,9 +590,9 @@ a.reversefootnote {
   font-weight: 200;
   text-align: center;
   padding: 5px 5px;
-  background-color: #fff;
-  color: #100f0e;
-  border: 1px solid #dedad6;
+  background-color: var(--theme-surface);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-academic-rule);
   min-width: 50px;
 }
 

@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light;
+  --theme-background: #{$background-color};
+  --theme-text: #{$text-color};
+  --theme-muted: #{$muted-text-color};
+  --theme-rule: #{$border-color};
+  --theme-link: #{$link-color};
+  --theme-link-visited: #{$link-color-visited};
+  --theme-link-hover: #{$link-color-hover};
+  --theme-accent: #{$HSCho-1};
+  --theme-footer: #{$footer-background-color};
+  --theme-surface: #fff;
+  --theme-soft-surface: #{$lighter-gray};
+  --theme-table-rule: #{$light-gray};
+  --theme-nav-muted: #{$gray};
+  --theme-pagination-text: #{mix(#fff, $gray, 50%)};
+  --theme-academic-muted: #{$academic-muted};
+  --theme-academic-rule: #{$academic-rule};
+  --theme-page-meta: #{mix($background-color, $primary-color, 25%)};
+  --theme-topic-hover: #e7eee4;
+  --theme-topic-lightness: 27%;
+  --theme-topic-min-opacity: 0;
+}
+
+@mixin dark-palette {
+  color-scheme: dark;
+  --theme-background: #171d19;
+  --theme-text: #e4eae4;
+  --theme-muted: #b5c2b7;
+  --theme-rule: #435348;
+  --theme-link: #a5d5af;
+  --theme-link-visited: #b4cbbd;
+  --theme-link-hover: #d0f3d7;
+  --theme-accent: #a5d5af;
+  --theme-footer: #101612;
+  --theme-footer-text: var(--theme-muted);
+  --theme-footer-link: var(--theme-link);
+  --theme-footer-rule: var(--theme-academic-rule);
+  --theme-surface: #222c25;
+  --theme-soft-surface: #27332b;
+  --theme-table-rule: #4b5a4e;
+  --theme-nav-muted: #b5c2b7;
+  --theme-pagination-text: #b5c2b7;
+  --theme-academic-muted: #b5c2b7;
+  --theme-academic-rule: #35443a;
+  --theme-page-meta: #a5d5af;
+  --theme-topic-hover: #304237;
+  --theme-topic-lightness: 80%;
+  --theme-topic-min-opacity: 0.8;
+}
+
+@media screen {
+  :root[data-theme="dark"] { @include dark-palette; }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { @include dark-palette; }
+}
