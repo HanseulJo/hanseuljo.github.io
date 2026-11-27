@@ -9,6 +9,8 @@
   <div class="author__avatar">
     {% if author.avatar contains "://" %}
     	<img src="{{ author.avatar }}" alt="{{ author.name }}">
+    {% elsif author.avatar == 'me-small.jpeg' %}
+      <img src="{{ '/images/hanseul-cho-portrait.jpg' | relative_url }}" width="480" height="483" class="author__avatar" alt="{{ author.name }}">
     {% else %}
     	<img src="{{ author.avatar | prepend: '/images/' | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}">
     {% endif %}
@@ -16,16 +18,16 @@
 
   <div class="author__content">
     {% if author.namemothertongue %}
-      <h3 class="author__name">{{ author.name }} ({{ author.namemothertongue }})</h3>
+      <p class="author__name">{{ author.name }} (<span lang="ko">{{ author.namemothertongue }}</span>)</p>
     {% else %}
-      <h3 class="author__name">{{ author.name }}</h3>
+      <p class="author__name">{{ author.name }}</p>
     {% endif %}
     {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
   </div>
 
-  <div class="author__urls-wrapper">
-    <button class="btn btn--inverse">Click me🤗</button>
-    <ul class="author__urls social-icons">
+  <details class="profile-links">
+    <summary>Profile links</summary>
+    <ul class="social-icons">
       {% if author.location %}
         <li>📍 {{ author.location }}</li>
       {% endif %}
@@ -33,7 +35,7 @@
         <li><i class="fa fa-fw fa-map-marker" aria-hidden="true"></i> {{ author.employer }}</li>
       {% endif %}
       {% if author.cv %}
-        <li><a href="{{ author.cv }}">📝 <b>CV</b> 👈👈</a></li>
+        <li><a href="{{ author.cv | remove_first: '../' | relative_url }}">CV PDF</a></li>
       {% endif %}
       {% if author.uri %}
         <li><a href="https://{{ author.uri }}">🔗 {{ site.data.ui-text[site.locale].website_label | default: "Website" }}</a></li> <!-- <i class="fas fa-fw fa-link" aria-hidden="true"></i> -->
@@ -137,5 +139,5 @@
       </a></li> -->
       <!-- <li><a href="https://hits.seeyoufarm.com"><img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fhanseuljo.github.io&count_bg=%230DA825&title_bg=%232F5936&title=Hits (TDY/ALL)&edge_flat=false"/></a></li> -->
     </ul>
-  </div>
+  </details>
 </div>

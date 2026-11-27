@@ -1,16 +1,5 @@
-# Navigation bar on the top of the page
-
 main:
-  - title: "Publications"
+  - title: Publications
     url: /publications/
-    children:
-    - title: "Group by Venues"
-      url: /categories/
-    - title: "Group by Topics"
-      url: /tags/
-    
-  - title: "Blog Posts"
+  - title: Blog
     url: /posts/
-
-  # - title: "About"
-  #   url: /about/

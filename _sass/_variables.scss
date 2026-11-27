@@ -72,7 +72,11 @@ $sans-serif-narrow: $sans-serif !default;
 $monospace: $default-monospace !default;
 
 $global-font-family: $sans-serif !default;
-$header-font-family: $sans-serif !default;
+$header-font-family: Charter, "Bitstream Charter", Georgia, serif !default;
+$academic-muted: #526058;
+$academic-rule: #D6DBD4;
+$academic-width: 66rem;
+$academic-reading-width: 72ch;
 $caption-font-family: $serif !default;
 
 /* type scale */
@@ -103,14 +107,14 @@ $darker-gray: mix(#000, $gray, 60%) !default;
 $light-gray: mix(#fff, $gray, 50%) !default;
 $lighter-gray: mix(#fff, $gray, 90%) !default;
 
-$body-color : $HSCho-4;
-$background-color : $HSCho-4;
+$body-color : #FAF9F5;
+$background-color : $body-color;
 $code-background-color : rgba(240, 255, 240, 0.4);
 $code-background-color-dark : #252a34;
 $form-background-color : $HSCho-4 !default;
 $footer-text-color : $HSCho-4 !default;
 $footer-background-color : $HSCho-1 !default;
-$text-color : $HSCho-5 !default;
+$text-color : #202622 !default;
 $muted-text-color : mix(#fff, $text-color, 20%) !default;
 $border-color : mix(#000, $code-background-color-dark, 20%);
 

@@ -1,17 +1,9 @@
 ---
 layout: archive
 permalink: /tags/
-title: "Publications by Tags"
-author_profile: true
+title: Browse by topic
+description: Publications and blog posts by Hanseul Cho, grouped by topic.
+author_profile: false
+archive_variant: true
 ---
-
-{% include base_path %}
-{% include group-by-array collection=site.publications field="tags" %}
-
-{% for tag in group_names %}
-  {% assign posts = group_items[forloop.index0] %}
-  <h2 id="{{ tag | slugify }}" class="archive__subtitle">{{ tag }}</h2>
-  {% for post in posts %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endfor %}
+{% include academic-taxonomy.html field="tags" post_terms=site.tags publication_id="topics" publication_label="Publication topics" post_id="post-topics" post_label="Blog topics" %}

@@ -1,19 +1,30 @@
 ---
 layout: archive
-title: "Blog Posts"
+title: Blog Posts
+description: Paper readings, research notes, and LaTeX tips by Hanseul Cho.
 permalink: /posts/
-author_profile: true
+author_profile: false
+archive_variant: true
+archive_search: true
 ---
+<nav class="archive-links" aria-label="Browse blog posts">
+  <a href="{{ '/categories/' | relative_url }}#post-categories">By category</a>
+  <a href="{{ '/tags/' | relative_url }}#post-topics">By topic</a>
+</nav>
 
-{% include base_path %}
+{% include archive-search.html label="Search blog posts" placeholder="Title, category, or topic" %}
 
-{% capture written_year %}'None'{% endcapture %}
-
-{% for post in site.posts %}
-  {% capture year %}{{ post.date | date: '%Y' }}{% endcapture %}
-  {% if year != written_year %}
-    <h2 id="{{ year | slugify }}" class="archive__subtitle">{{ year }}</h2>
-    {% capture written_year %}{{ year }}{% endcapture %}
-  {% endif %}
-  {% include archive-single.html %}
+{% assign years = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+{% for year in years %}
+  <section class="archive-group" aria-labelledby="{{ year.name }}" data-archive-group>
+    <h2 id="{{ year.name }}">{{ year.name }}</h2>
+    {% for post in year.items %}
+      <article class="post-entry" data-archive-entry data-keywords="{{ post.categories | join: ' ' | escape }} {{ post.tags | join: ' ' | escape }}">
+        <p class="entry-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d, %Y" }}</time></p>
+        <h3 class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        {% include entry-authors.html authors=post.authors %}
+        {% if post.excerpt %}<div class="post-excerpt">{{ post.excerpt | markdownify }}</div>{% endif %}
+      </article>
+    {% endfor %}
+  </section>
 {% endfor %}

@@ -1,0 +1,38 @@
+{% assign resource = include.entry %}
+{% assign x_post_url = resource.x | strip %}
+{% assign linkedin_post_url = resource.linkedin | strip %}
+{% if resource.paperurl or resource.pdf or resource.arxiv or resource.code %}
+  <ul class="entry-resources" aria-label="Resources">
+    {% if resource.paperurl %}<li><a href="{{ resource.paperurl | strip | escape }}">Paper</a></li>{% endif %}
+    {% if resource.pdf %}<li><a href="{{ resource.pdf | strip | relative_url | escape }}">PDF</a></li>{% endif %}
+    {% if resource.arxiv %}<li><a href="{{ resource.arxiv | strip | escape }}">arXiv</a></li>{% endif %}
+    {% if resource.code %}<li><a href="https://github.com/{{ resource.code | escape }}">Code</a></li>{% endif %}
+  </ul>
+{% endif %}
+{% if x_post_url != empty or linkedin_post_url != empty or resource.code or resource.doi %}
+  <details class="entry-links">
+    <summary>More links</summary>
+    <ul>
+      {% if x_post_url != empty %}
+        <li><a class="social-post-badge social-post-badge--x" href="{{ x_post_url | escape }}"><i class="fab fa-x-twitter" aria-hidden="true"></i> X post</a></li>
+      {% endif %}
+      {% if linkedin_post_url != empty %}
+        <li><a class="social-post-badge social-post-badge--linkedin" href="{{ linkedin_post_url | escape }}"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn post</a></li>
+      {% endif %}
+      {% if resource.code %}
+        <li><a href="https://github.com/{{ resource.code | escape }}"><img alt="GitHub repository stars" loading="lazy" src="https://img.shields.io/github/stars/{{ resource.code | escape }}"></a></li>
+      {% endif %}
+      {% if resource.doi %}
+        {% if resource.scholar %}
+          {% assign citation_url = 'https://scholar.google.com/citations?hl=en&view_op=view_citation&citation_for_view=' | append: site.author.googlescholar | append: ':' | append: resource.scholar %}
+        {% else %}
+          {% assign citation_url = 'https://doi.org/' | append: resource.doi %}
+        {% endif %}
+        <li><a href="{{ citation_url | escape }}"><img alt="Citation count" loading="lazy" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fapi.juleskreuer.eu%2Fcitation-badge.php%3Fshield%26doi%3D{{ resource.doi | escape }}&amp;logo=google-scholar&amp;label=Citations&amp;labelColor=gray&amp;color=blue"></a></li>
+      {% endif %}
+    </ul>
+  </details>
+{% endif %}
+{% if resource.citation %}
+  <p>Citation: {{ resource.citation }}{% if resource.paperurl %} <a href="{{ resource.paperurl | strip | escape }}">{{ resource.paperurl }}</a>{% endif %}</p>
+{% endif %}

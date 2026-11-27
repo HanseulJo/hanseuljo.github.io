@@ -1,0 +1,23 @@
+{% assign paper = include.paper %}
+{% assign feature = include.feature %}
+{% assign figure = nil %}
+{% if feature.figure and feature.figure != empty %}
+  {% assign figure = site.static_files | where: "path", feature.figure | first %}
+{% endif %}
+<article class="publication-entry{% if figure %} publication-entry--with-figure{% endif %}"{% if feature %} id="selected-{{ feature.title | slugify }}"{% endif %}{% if include.searchable %} data-archive-entry data-keywords="{{ paper.categories | join: ' ' | escape }} {{ paper.tags | join: ' ' | escape }}"{% endif %}>
+  {% if figure %}
+    <img class="publication-figure" src="{{ figure.path | relative_url }}"{% if feature.figure_width and feature.figure_height %} width="{{ feature.figure_width }}" height="{{ feature.figure_height }}"{% endif %} alt="{{ feature.figure_alt | escape }}" loading="lazy">
+  {% endif %}
+  <div class="publication-entry__body">
+    {% assign heading = include.level | default: 3 %}
+    <h{{ heading }} class="entry-title"><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h{{ heading }}>
+    {% include entry-authors.html authors=paper.authors %}
+    {% if feature %}
+      {% if paper.venue %}<p class="entry-meta">{{ paper.venue }}</p>{% endif %}
+    {% else %}
+      {% include publication-venue.html paper=paper %}
+      {% if paper.award %}<p class="entry-award">{{ paper.award }}</p>{% endif %}
+      {% include entry-resources.html entry=paper %}
+    {% endif %}
+  </div>
+</article>

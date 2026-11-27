@@ -1,0 +1,25 @@
+{% if include.authors and include.authors.size > 0 %}
+  <p class="entry-authors" itemprop="author">
+    {% for author_id in include.authors -%}
+      {%- assign author_key = author_id -%}
+      {%- assign mark = author_id | slice: -1, 1 -%}
+      {%- if mark == '*' -%}
+        {%- assign key_length = author_id.size | minus: 1 -%}
+        {%- assign author_key = author_id | slice: 0, key_length -%}
+      {%- endif -%}
+      {%- assign person = site.data.authors[author_key] -%}
+      {%- unless forloop.first -%}
+        {%- if include.authors.size > 2 %}, {% else %} {% endif -%}
+        {%- if forloop.last %}and {% endif -%}
+      {%- endunless -%}
+      {%- if person.url and person.url != empty -%}
+        <a href="{{ person.url | escape }}">{{ person.name }}</a>
+      {%- elsif person -%}
+        {{ person.name }}
+      {%- else -%}
+        {{ author_key }}
+      {%- endif -%}
+      {%- if mark == '*' %}*{% endif -%}
+    {%- endfor %}
+  </p>
+{% endif %}

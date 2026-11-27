@@ -1,23 +1,20 @@
-{% include base_path %}
-
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
-          {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-              {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
-  </div>
-</div>
+<header class="site-header">
+  <nav id="site-nav" class="site-header__inner" aria-label="Primary">
+    <a class="site-name" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.author.name }}</a>
+    <ul class="site-nav">
+      {% for link in site.data.navigation.main %}
+        {% assign current = false %}
+        {% if page.url == link.url %}
+          {% assign current = true %}
+        {% elsif link.url == '/publications/' %}
+          {% if page.collection == 'publications' or page.url == '/tags/' or page.url == '/categories/' %}
+            {% assign current = true %}
+          {% endif %}
+        {% elsif link.url == '/posts/' and page.collection == 'posts' %}
+          {% assign current = true %}
+        {% endif %}
+        <li><a href="{{ link.url | relative_url }}"{% if current %} aria-current="{% if page.url == link.url %}page{% else %}true{% endif %}"{% endif %}>{{ link.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>

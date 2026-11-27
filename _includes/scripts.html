@@ -1,4 +1,9 @@
-<script src="{{ base_path }}/assets/js/main.min.js"></script>
+{% unless page.layout == 'home' or page.archive_variant %}
+  <script src="{{ '/assets/js/main.min.js' | relative_url }}"></script>
+{% endunless %}
+{% if page.archive_search %}
+  <script src="{{ '/assets/js/archive-search.js' | relative_url }}" defer></script>
+{% endif %}
 
 {% include analytics.html %}
 {% include /comments-providers/scripts.html %}

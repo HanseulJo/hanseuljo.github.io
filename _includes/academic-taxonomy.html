@@ -1,0 +1,30 @@
+<nav class="archive-links" aria-label="Browse this archive">
+  <a href="#{{ include.publication_id }}">{{ include.publication_label }}</a>
+  <a href="#{{ include.post_id }}">{{ include.post_label }}</a>
+</nav>
+
+<h2 class="taxonomy-heading" id="{{ include.publication_id }}">{{ include.publication_label }}</h2>
+{% include group-by-array collection=site.publications field=include.field %}
+{% for term in group_names %}
+  {% assign listed_papers = group_items[forloop.index0] %}
+  <section class="taxonomy-group" aria-labelledby="{{ term | slugify }}">
+    <h3 id="{{ term | slugify }}">{{ term | escape }}</h3>
+    <ul class="taxonomy-papers">
+      {% for paper in listed_papers %}
+        <li>{% include publication-entry.html paper=paper level=4 %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}
+
+<h2 class="taxonomy-heading" id="{{ include.post_id }}">{{ include.post_label }}</h2>
+{% for term in include.post_terms %}
+  <section class="taxonomy-group" aria-labelledby="posts-{{ term[0] | slugify }}">
+    <h3 id="posts-{{ term[0] | slugify }}">{{ term[0] | escape }}</h3>
+    <ul class="taxonomy-posts">
+      {% for post in term[1] %}
+        <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}

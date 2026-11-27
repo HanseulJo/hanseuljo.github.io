@@ -23,7 +23,7 @@ layout: default
 {% endif %} -->
 
 
-<div id="main" role="main">
+<main id="main" tabindex="-1">
   {% include sidebar.html %}
 
   <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
@@ -43,105 +43,10 @@ layout: default
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
         {% endif %}
 
-        <!--Authors-->
-        {% if page.authors %}
-          <p>
-            {% assign authorCount = page.authors | size %}
-            {% if authorCount == 0 %}
-              🫥 No author
-            {% elsif authorCount == 1 %}
-              👤
-              {% assign author = site.data.authors[page.authors.first] %}
-              {% if author %}
-                <a href="{{ author.url }}">{{ author.name }}</a>
-              {% else %}
-                {{ authorid }}
-              {% endif %}
-            {% else %}
-              👥
-              {% for authorid in page.authors %}
-                {% assign authorid_ = authorid %}
-                {% assign authoridEnd = authorid | slice: -1, 1 %}
-                {% assign authorStar = '' %}
-                {% if authoridEnd == '*' %}
-                    {% assign authorid_ = authorid | replace: '*', '' %}
-                    {% assign authorStar = '*' %}
-                  {% endif %}
-                {% assign author = site.data.authors[authorid_] %}
-                {% if forloop.last %}
-                  {% if author %}
-                    and <a href="{{ author.url }}">{{ author.name }}</a>{{ authorStar }}
-                  {% else %}
-                    and {{ authorid }}
-                  {% endif %}
-                {% else %}
-                  {% if author %}<a href="{{ author.url }}">{{ author.name }}</a>{{ authorStar }}{% else %}{{ authorid }}{% endif %}{% if authorCount != 2 %},{% endif %}
-                {% endif %}
-              {% endfor %}
-            {% endif %}
-          </p>
-        {% endif%}
-        
-        <p>
-          <!---Date-->
-          {% if page.date %}
-            🗓
-            <time datetime="{{ page.date | default: "1900-01-01" | date_to_xmlschema }}"> {{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time> 
-          {% endif %}
-          <!---Venue-->
-          {% if page.venue %}
-            &nbsp; &nbsp; 
-            📰 {{ page.venue }}
-          {% endif %}
-          <!---URLs-->
-        </p>
-        <p>
-          {% if page.paperurl or page.arxiv or page.code or page.x or page.linkedin or page.doi %}
-            🔗
-          {% endif %}
-          {% if page.paperurl %}
-            [<a href="{{ page.paperurl }}"><u>paper</u></a>]
-          {% endif %}
-          {% if page.arxiv %}
-            [<a href="{{ page.arxiv }}"><u>arxiv</u></a>]
-          {% endif %}
-          {% if page.x %}
-            [<a href="{{ page.x }}"><u>X (Twitter)</u></a>]
-          {% endif %}
-          {% if page.linkedin %}
-            [<a href="{{ page.linkedin }}"><u>LinkedIn</u></a>]
-          {% endif %}
-          {% if page.code %}
-            <!-- [<a href="https://github.com/{{ page.code }}"><u>code</u></a>] -->
-            <a href="https://github.com/{{ page.code }}"><img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/{{ page.code }}" style="max-width: 100%;"></a>
-          {% endif %}
-          {% if page.doi %} <!-- https://juleskreuer.eu/projects/citation-badge -->
-            &nbsp;
-            {% if page.scholar %}
-            <a href="https://scholar.google.com/citations?hl=en&view_op=view_citation&citation_for_view={{ site.author.googlescholar }}:{{ page.scholar }}"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fapi.juleskreuer.eu%2Fcitation-badge.php%3Fshield%26doi%3D{{ page.doi }}&logo=google-scholar&label=Citations&labelColor=gray&color=blue" alt="Google Scholar Citations"></a>
-            {% else %}
-            <a href="https://doi.org/{{ page.doi }}"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fapi.juleskreuer.eu%2Fcitation-badge.php%3Fshield%26doi%3D{{ page.doi }}&logo=google-scholar&label=Citations&labelColor=gray&color=blue" alt="Google Scholar Citations"></a>
-            {% endif %}
-          {% endif %}
-          <!---Visitors-->
-          {% if pageUrl %}
-            &nbsp; 
-            👀
-            <a href="https://hits.sh/{{ pageUrl }}">
-              <img
-                alt="Hits"
-                style="border: 0px; margin: 0px;"
-                src="https://hits.sh/{{ pageUrl }}.svg?view=today-total&style=plastic&label=Views&color=407348&labelColor=0D0D0D"
-              />
-            </a>
-          {% endif %}
-        </p>
-
-        {% if page.citation and page.paperurl %}
-          <p>Citation: {{ page.citation }} <a href="{{ page.paperurl }}"><u>{{ page.paperurl }}</u></a></p>
-        {% elsif page.citation %}
-          <p>Citation: {{ page.citation }} </p>
-        {% endif %}
+        {% include entry-authors.html authors=page.authors %}
+        {% include publication-venue.html paper=page %}
+        {% if page.award %}<p class="entry-award">{{ page.award }}</p>{% endif %}
+        {% include entry-resources.html entry=page %}
 
         </header>
       {% endunless %}
@@ -190,4 +95,4 @@ layout: default
       </div>
     </div>
   <!-- {% endif %} -->
-</div>
+</main>

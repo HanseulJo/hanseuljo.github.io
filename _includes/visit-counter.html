@@ -1,0 +1,4 @@
+{% assign visit_path = site.url | remove_first: 'https://' | remove_first: 'http://' | append: page.url %}
+<a class="visit-counter" href="https://hits.sh/{{ visit_path | escape }}">
+  <img alt="Page visits" loading="lazy" src="https://hits.sh/{{ visit_path | escape }}.svg?view=today-total&amp;style=plastic&amp;label=Views&amp;color=407348&amp;labelColor=0D0D0D">
+</a>
