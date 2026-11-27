@@ -1,0 +1,3 @@
+{% if include.excerpt %}
+  <div class="post-excerpt">{{ include.excerpt | markdownify | replace_first: '<p>', '<p><span aria-hidden="true">📌</span> ' }}</div>
+{% endif %}

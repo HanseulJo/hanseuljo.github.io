@@ -20,10 +20,10 @@ archive_search: true
     <h2 id="{{ year.name }}">{{ year.name }}</h2>
     {% for post in year.items %}
       <article class="post-entry" data-archive-entry data-keywords="{{ post.categories | join: ' ' | escape }} {{ post.tags | join: ' ' | escape }}">
-        <p class="entry-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d, %Y" }}</time></p>
+        <p class="entry-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}"><span aria-hidden="true">🗓️</span> {{ post.date | date: "%b %d, %Y" }}</time></p>
         <h3 class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-        {% include entry-authors.html authors=post.authors %}
-        {% if post.excerpt %}<div class="post-excerpt">{{ post.excerpt | markdownify }}</div>{% endif %}
+        {% include entry-authors.html authors=post.authors show_emoji=true %}
+        {% include post-excerpt.html excerpt=post.excerpt %}
       </article>
     {% endfor %}
   </section>

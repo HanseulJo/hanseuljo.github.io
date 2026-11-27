@@ -97,9 +97,6 @@
     </p>
     <p>
       <!---URLs-->
-      {% if post.paperurl or post.arxiv or post.code or post.x or post.linkedin or post.doi %}
-        🔗
-      {% endif %}
       {% if post.paperurl %}
         [<a href=" {{ post.paperurl }} "><u>paper</u></a>]
       {% endif %}

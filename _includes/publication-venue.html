@@ -1,6 +1,6 @@
 {% if include.paper.venue or include.paper.date %}
   <p class="entry-meta">
-    {% if include.paper.venue %}<span>{{ include.paper.venue }}</span>{% endif %}
-    {% if include.paper.date %}<time datetime="{{ include.paper.date | date: '%Y-%m-%d' }}">{{ include.paper.date | date: "%b %d, %Y" }}</time>{% endif %}
+    {% if include.paper.venue %}<span>{% if include.show_emoji %}<span aria-hidden="true">📰</span> {% endif %}{{ include.paper.venue }}</span>{% endif %}
+    {% if include.paper.date %}<time datetime="{{ include.paper.date | date: '%Y-%m-%d' }}">{% if include.show_emoji %}<span aria-hidden="true">🗓️</span> {% endif %}{{ include.paper.date | date: "%b %d, %Y" }}</time>{% endif %}
   </p>
 {% endif %}

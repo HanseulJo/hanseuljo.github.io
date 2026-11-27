@@ -11,12 +11,12 @@
   <div class="publication-entry__body">
     {% assign heading = include.level | default: 3 %}
     <h{{ heading }} class="entry-title"><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h{{ heading }}>
-    {% include entry-authors.html authors=paper.authors %}
+    {% include entry-authors.html authors=paper.authors show_emoji=include.show_emoji %}
     {% if feature %}
       {% if paper.venue %}<p class="entry-meta">{{ paper.venue }}</p>{% endif %}
     {% else %}
-      {% include publication-venue.html paper=paper %}
-      {% if paper.award %}<p class="entry-award">{{ paper.award }}</p>{% endif %}
+      {% include publication-venue.html paper=paper show_emoji=include.show_emoji %}
+      {% if paper.award %}<p class="entry-award">{% if include.show_emoji %}<span aria-hidden="true">🎉</span> {% endif %}{{ paper.award }}</p>{% endif %}
       {% include entry-resources.html entry=paper %}
     {% endif %}
   </div>

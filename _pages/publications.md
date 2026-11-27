@@ -21,7 +21,7 @@ archive_search: true
   <section class="archive-group" aria-labelledby="year-{{ year.name }}" data-archive-group>
     <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
     {% for paper in year.items %}
-      {% include publication-entry.html paper=paper searchable=true %}
+      {% include publication-entry.html paper=paper searchable=true show_emoji=true %}
     {% endfor %}
   </section>
 {% endfor %}

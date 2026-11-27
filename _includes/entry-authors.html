@@ -1,5 +1,6 @@
 {% if include.authors and include.authors.size > 0 %}
   <p class="entry-authors" itemprop="author">
+    {% if include.show_emoji %}<span aria-hidden="true">{% if include.authors.size == 1 %}👤{% else %}👥{% endif %}</span>{% endif %}
     {% for author_id in include.authors -%}
       {%- assign author_key = author_id -%}
       {%- assign mark = author_id | slice: -1, 1 -%}
