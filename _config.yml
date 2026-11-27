@@ -11,7 +11,7 @@ minimal_mistakes_skin    : "dark" # "air", "aqua", "contrast", "dark", "dirt", "
 
 # Site Settings
 locale                   : "en-US"
-title                    : "About Me"
+title                    : "Hanseul Cho"
 title_separator          : "-"
 name                     : &name "Hanseul Cho"
 description              : &description "PhD candidate at KAIST AI. Ex-intern at Google NYC. Working on Opt/ML Theory & LLMs."
