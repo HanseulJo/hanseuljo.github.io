@@ -32,6 +32,9 @@
   --theme-link-visited: #b4cbbd;
   --theme-link-hover: #d0f3d7;
   --theme-accent: #a5d5af;
+  --theme-cv-fill: var(--theme-accent);
+  --theme-cv-hover: var(--theme-link-hover);
+  --theme-cv-paper: #{$HSCho-1};
   --theme-footer: #101612;
   --theme-footer-text: var(--theme-muted);
   --theme-footer-link: var(--theme-link);

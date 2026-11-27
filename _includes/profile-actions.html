@@ -1,0 +1,107 @@
+{% assign profile_author = include.author %}
+{% capture profile_actions %}
+  {% if profile_author.cv %}
+    <li><a class="home-action-primary" href="{{ profile_author.cv | remove_first: '../' | relative_url }}" aria-label="CV PDF" title="CV PDF"><span class="cv-icon" aria-hidden="true">CV</span></a></li>
+  {% endif %}
+  {% if profile_author.googlescholar %}
+    <li><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user={{ profile_author.googlescholar }}" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a></li>
+  {% endif %}
+  {% if profile_author.github %}
+    <li><a href="https://github.com/{{ profile_author.github }}" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+  {% endif %}
+  {% if profile_author.twitter %}
+    <li><a href="https://twitter.com/{{ profile_author.twitter }}" aria-label="X (Twitter)" title="X (Twitter)"><i class="fab fa-x-twitter" aria-hidden="true"></i></a></li>
+  {% endif %}
+  {% if profile_author.linkedin %}
+    <li><a href="https://www.linkedin.com/in/{{ profile_author.linkedin }}" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
+  {% endif %}
+  {% if profile_author.semanticscholar %}
+    <li><a href="https://www.semanticscholar.org/author/{{ profile_author.semanticscholar }}" aria-label="Semantic Scholar" title="Semantic Scholar"><i class="ai ai-semantic-scholar" aria-hidden="true"></i></a></li>
+  {% endif %}
+  {% if profile_author.orcid %}
+    <li><a href="{{ profile_author.orcid }}" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a></li>
+  {% endif %}
+  {% if include.sidebar %}
+    {% if profile_author.uri %}
+      <li><a href="https://{{ profile_author.uri }}" aria-label="{{ site.data.ui-text[site.locale].website_label | default: "Website" | escape }}" title="{{ site.data.ui-text[site.locale].website_label | default: "Website" | escape }}"><i class="fas fa-link" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.email %}
+      <li><a href="mailto:{{ profile_author.email }}" aria-label="{{ site.data.ui-text[site.locale].email_label | default: "Email" | escape }}" title="{{ site.data.ui-text[site.locale].email_label | default: "Email" | escape }}"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.keybase %}
+      <li><a href="https://keybase.io/{{ profile_author.keybase }}" aria-label="Keybase" title="Keybase"><i class="fas fa-key" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.researchgate %}
+      <li><a href="{{ profile_author.researchgate }}" aria-label="ResearchGate" title="ResearchGate"><i class="fab fa-researchgate" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.facebook %}
+      <li><a href="https://www.facebook.com/{{ profile_author.facebook }}" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-square" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.google_plus %}
+      <li><a href="https://plus.google.com/+{{ profile_author.google_plus }}" aria-label="Google+" title="Google+"><i class="fab fa-google-plus" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.xing %}
+      <li><a href="https://www.xing.com/profile/{{ profile_author.xing }}" aria-label="XING" title="XING"><i class="fab fa-xing-square" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.instagram %}
+      <li><a href="https://instagram.com/{{ profile_author.instagram }}" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.tumblr %}
+      <li><a href="https://{{ profile_author.tumblr }}.tumblr.com" aria-label="Tumblr" title="Tumblr"><i class="fab fa-tumblr-square" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.bitbucket %}
+      <li><a href="https://bitbucket.org/{{ profile_author.bitbucket }}" aria-label="Bitbucket" title="Bitbucket"><i class="fab fa-bitbucket" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.stackoverflow %}
+      <li><a href="https://www.stackoverflow.com/users/{{ profile_author.stackoverflow }}" aria-label="Stackoverflow" title="Stackoverflow"><i class="fab fa-stack-overflow" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.lastfm %}
+      <li><a href="https://lastfm.com/user/{{ profile_author.lastfm }}" aria-label="Last.fm" title="Last.fm"><i class="fab fa-lastfm-square" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.dribbble %}
+      <li><a href="https://dribbble.com/{{ profile_author.dribbble }}" aria-label="Dribbble" title="Dribbble"><i class="fab fa-dribbble-square" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.pinterest %}
+      <li><a href="https://www.pinterest.com/{{ profile_author.pinterest }}" aria-label="Pinterest" title="Pinterest"><i class="fab fa-pinterest" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.foursquare %}
+      <li><a href="https://foursquare.com/{{ profile_author.foursquare }}" aria-label="Foursquare" title="Foursquare"><i class="fab fa-foursquare" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.steam %}
+      <li><a href="https://steamcommunity.com/id/{{ profile_author.steam }}" aria-label="Steam" title="Steam"><i class="fab fa-steam-square" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.youtube %}
+      <li><a href="https://www.youtube.com/user/{{ profile_author.youtube }}" aria-label="YouTube" title="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.soundcloud %}
+      <li><a href="https://soundcloud.com/{{ profile_author.soundcloud }}" aria-label="Soundcloud" title="Soundcloud"><i class="fab fa-soundcloud" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.weibo %}
+      <li><a href="https://www.weibo.com/{{ profile_author.weibo }}" aria-label="Weibo" title="Weibo"><i class="fab fa-weibo" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.flickr %}
+      <li><a href="https://www.flickr.com/{{ profile_author.flickr }}" aria-label="Flickr" title="Flickr"><i class="fab fa-flickr" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.codepen %}
+      <li><a href="https://codepen.io/{{ profile_author.codepen }}" aria-label="CodePen" title="CodePen"><i class="fab fa-codepen" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.vine %}
+      <li><a href="https://vine.co/u/{{ profile_author.vine }}" aria-label="Vine" title="Vine"><i class="fab fa-vine" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.pubmed %}
+      <li><a href="{{ profile_author.pubmed }}" aria-label="PubMed" title="PubMed"><i class="ai ai-pubmed-square" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.impactstory %}
+      <li><a href="{{ profile_author.impactstory }}" aria-label="Impactstory" title="Impactstory"><i class="ai ai-impactstory" aria-hidden="true"></i></a></li>
+    {% endif %}
+    {% if profile_author.wikipedia %}
+      <li><a href="https://en.wikipedia.org/wiki/User:{{ profile_author.wikipedia }}" aria-label="Wikipedia" title="Wikipedia"><i class="fab fa-wikipedia-w" aria-hidden="true"></i></a></li>
+    {% endif %}
+  {% endif %}
+{% endcapture %}
+{% assign profile_actions = profile_actions | strip %}
+{% if profile_actions != empty %}
+  <ul class="profile-actions{% unless include.sidebar %} home-actions{% endunless %}" aria-label="CV and profiles">
+    {{ profile_actions }}
+  </ul>
+{% endif %}

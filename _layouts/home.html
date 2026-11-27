@@ -6,15 +6,7 @@ layout: default
     <div class="home-intro__text">
       <h1 id="profile-name">{{ site.author.name }} <span lang="ko">{{ site.author.namemothertongue }}</span></h1>
       <div class="home-intro__bio">{{ content }}</div>
-      <ul class="home-actions" aria-label="CV and profiles">
-        <li><a class="home-action-primary" href="{{ site.author.cv | remove_first: '../' | relative_url }}" aria-label="CV PDF" title="CV PDF"><i class="fas fa-file-pdf" aria-hidden="true"></i></a></li>
-        <li><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user={{ site.author.googlescholar }}" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a></li>
-        <li><a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
-        <li><a href="https://twitter.com/{{ site.author.twitter }}" aria-label="X (Twitter)" title="X (Twitter)"><i class="fab fa-x-twitter" aria-hidden="true"></i></a></li>
-        <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
-        <li><a href="https://www.semanticscholar.org/author/{{ site.author.semanticscholar }}" aria-label="Semantic Scholar" title="Semantic Scholar"><i class="ai ai-semantic-scholar" aria-hidden="true"></i></a></li>
-        <li><a href="{{ site.author.orcid }}" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a></li>
-      </ul>
+      {% include profile-actions.html author=site.author %}
     </div>
     <img class="home-portrait" src="{{ '/images/hanseul-cho-portrait.jpg' | relative_url }}" width="480" height="483" alt="{{ site.author.name }}">
   </section>

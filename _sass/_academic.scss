@@ -40,7 +40,7 @@
 }
 
 .site-nav,
-.home-actions,
+.profile-actions,
 .entry-resources,
 .entry-links ul,
 .archive-links {
@@ -191,7 +191,7 @@
 
 .home-actions { margin-top: 1.35rem; }
 
-.home-actions a {
+.profile-actions a {
   display: inline-grid;
   place-items: center;
   width: 44px;
@@ -205,12 +205,39 @@
   &:hover { border-color: var(--theme-accent); }
 }
 
-.home-actions .home-action-primary {
-  border-color: $HSCho-1;
-  color: #fff;
-  background: $HSCho-1;
+.profile-actions .home-action-primary {
+  --cv-fill: var(--theme-cv-fill, #{$HSCho-1});
+  border-color: var(--cv-fill);
+  background: var(--cv-fill);
 
-  &:hover { background: $link-color; }
+  &:hover { background: var(--theme-cv-hover, #{$link-color}); }
+}
+
+.cv-icon {
+  --fold-size: 0.4rem;
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 1.15rem;
+  height: 1.45rem;
+  padding-bottom: 0.15rem;
+  border-radius: 0.12rem;
+  background: var(--theme-cv-paper, #fff);
+  clip-path: polygon(0 0, calc(100% - var(--fold-size)) 0, 100% var(--fold-size), 100% 100%, 0 100%);
+  color: var(--cv-fill);
+  font: 800 0.64rem/1 $sans-serif;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--fold-size);
+    height: var(--fold-size);
+    border-bottom-left-radius: 0.08rem;
+    background: currentColor;
+    opacity: 0.28;
+  }
 }
 
 .home-section {
@@ -535,11 +562,9 @@
   &:hover { border-color: var(--theme-accent); }
 }
 
-.entry-links,
-.profile-links { font-size: 0.85rem; }
+.entry-links { font-size: 0.85rem; }
 
-.entry-links summary,
-.profile-links summary {
+.entry-links summary {
   width: fit-content;
   padding-block: 0.35rem;
   color: var(--theme-accent);
@@ -566,19 +591,6 @@
 .social-post-badge--linkedin { background: #0a66c2; }
 
 .post-excerpt p { margin: 0; }
-
-.sidebar .author__name {
-  margin: 0.25rem 0;
-  font-weight: bold;
-}
-
-.profile-links ul {
-  padding-left: 1rem;
-  margin: 0 0 0.6rem;
-  list-style: none;
-}
-
-.profile-links a { display: inline-block; padding-block: 0.18rem; }
 
 .page__content {
   iframe, object { max-width: 100%; }
