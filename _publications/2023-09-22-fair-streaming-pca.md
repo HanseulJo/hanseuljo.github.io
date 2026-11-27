@@ -23,10 +23,12 @@ scholar: "u-x6o8ySG0sC"
 categories: 
     - NeurIPS
 tags:
+    - Multifacetedness
     - Fairness
+    - Efficiency
     - Streaming
     - Principal Component Analysis (PCA)
-    - Unsupervised Learnability
+    - Learnability
 ---
 <!-- markdownlint-disable MD033 -->
 
@@ -53,8 +55,12 @@ Fairness, Streaming PCA, Unsupervised Learnability
 
 ## Slides
 
-<iframe src="https://www.slideshare.net/slideshow/embed_code/key/dvzoPGtBRk00d4" width="960" height="540" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; max-width: 100%;" allowfullscreen> </iframe> <div style="margin-bottom:5px"> </div>
+<iframe title="Presentation slides" loading="lazy" src="https://www.slideshare.net/slideshow/embed_code/key/dvzoPGtBRk00d4" width="960" height="540" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; max-width: 100%;" allowfullscreen> </iframe> <div style="margin-bottom:5px"> </div>
+
+<p class="embed-link"><a href="https://www.slideshare.net/slideshow/embed_code/key/dvzoPGtBRk00d4">Open slides</a></p>
 
 ## Read the Full Paper
 
 <object data="{{ page.pdf }}" width="960" height="1000" type='application/pdf'></object>
+
+<p class="embed-link"><a href="{{ page.pdf }}">Open paper PDF</a></p>

@@ -18,6 +18,8 @@ tags:
 
 <!-- markdownlint-disable MD033 -->
 <object data="/files/group_meeting/GroupMeeting240716_HanseulCho_StableSSM.pdf" width="960" height="540" type='application/pdf'></object>
+
+<p class="embed-link"><a href="/files/group_meeting/GroupMeeting240716_HanseulCho_StableSSM.pdf">Open slides PDF</a></p>
 For mobile: [**View PDF**](/files/group_meeting/GroupMeeting240716_HanseulCho_StableSSM.pdf)
 
 ## Main References

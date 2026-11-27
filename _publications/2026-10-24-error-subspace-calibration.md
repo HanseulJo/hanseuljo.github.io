@@ -22,15 +22,19 @@ scholar: "MXK_kJrjxJIC"
 categories: 
     - ArXiv
 tags:
+    - Model Merging
     - Multi-Task Model Merging
-    - Error-Subspace Calibration
-    - ESCal
+    - Error-Subspace Calibration (ESCal)
+    - Representation Alignment
+    - Application
 ---
 <!-- markdownlint-disable MD033 -->
 
 ## Main Figure
 
 <object data="/assets/img/escal/escal-figure1.pdf" width="100%" height="40%" type='application/pdf'></object>
+
+<p class="embed-link"><a href="/assets/img/escal/escal-figure1.pdf">Open figure PDF</a></p>
 
 ![escal_framework.png](../assets/img/escal/escal_framework.png)
 
@@ -41,3 +45,5 @@ Model merging combines task-specific expert models into a single model without j
 ## Read the Full Paper
 
 <object data="{{ page.pdf }}" width="960" height="1000" type='application/pdf'></object>
+
+<p class="embed-link"><a href="{{ page.pdf }}">Open paper PDF</a></p>

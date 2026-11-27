@@ -23,10 +23,11 @@ categories:
     - ICML Workshop
     - AdaptFM
 tags:
-    - Layer Verification
-    - LV
+    - Efficiency
     - Speculative Decoding
-    - Tree Speculative Decoding
+    - Draft Verification
+    - Layer Verification (LV)
+    - Speculative Tree Decoding
 ---
 <!-- markdownlint-disable MD033 -->
 
@@ -37,3 +38,5 @@ Autoregressive decoding, a major bottleneck in LLM inference, requires a complet
 ## Read the Full Paper
 
 <object data="{{ page.pdf }}" width="960" height="1000" type='application/pdf'></object>
+
+<p class="embed-link"><a href="{{ page.pdf }}">Open paper PDF</a></p>

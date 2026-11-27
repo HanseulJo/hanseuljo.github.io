@@ -5,6 +5,7 @@ collections: posts
 date: 2025-11-26
 permalink: /posts/latex-tip-equal-contribution
 use_math: true
+math: true
 toc:      true
 toc_sticky: true
 categories:

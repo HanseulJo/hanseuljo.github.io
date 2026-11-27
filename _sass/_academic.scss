@@ -547,6 +547,11 @@
 
 .profile-links a { display: inline-block; padding-block: 0.18rem; }
 
+.page__content {
+  iframe, object { max-width: 100%; }
+  .embed-link { margin-top: 0.5rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #main, .page__footer, .page__hero, .page__hero--overlay {
     animation: none;

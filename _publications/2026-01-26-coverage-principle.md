@@ -3,6 +3,7 @@ title: "Characterizing Pattern Matching and Its Limits on Compositional Task Str
 collection: publications
 permalink: /publication/coverage-principle
 date: 2026-01-26
+math: true
 toc: true
 toc_sticky: true
 authors:
@@ -29,12 +30,12 @@ scholar: "hqOjcs7Dif8C"
 categories: 
     - ICLR
 tags:
-    - compositional generalization
-    - coverage
-    - pattern matching
+    - Generalizability
+    - Compositional Generalization
+    - Pattern Matching
+    - Learnability
     - Poissonization
-    - random intersection graph
-    - random graph theory
+    - Random Graph Theory
 ---
 <!-- markdownlint-disable MD033 -->
 
@@ -42,9 +43,13 @@ tags:
 
 <object data="/assets/img/coverage-principle/main_figure.pdf" width="100%" height="48%" type='application/pdf'></object>
 
+<p class="embed-link"><a href="/assets/img/coverage-principle/main_figure.pdf">Open figure PDF</a></p>
+
 ## Main Theorem (to which I mostly contributed)
 
 <object data="/assets/img/coverage-principle/main_theorem.pdf" width="100%" height="40%" type='application/pdf'></object>
+
+<p class="embed-link"><a href="/assets/img/coverage-principle/main_theorem.pdf">Open theorem PDF</a></p>
 
 ## Abstract
 
@@ -57,3 +62,5 @@ Despite impressive capabilities, LLMs' successes often rely on pattern-matching 
 ## Read the Full Paper
 
 <object data="{{ page.pdf }}" width="960" height="1000" type='application/pdf'></object>
+
+<p class="embed-link"><a href="{{ page.pdf }}">Open paper PDF</a></p>

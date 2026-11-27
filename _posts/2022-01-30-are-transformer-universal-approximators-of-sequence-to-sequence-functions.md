@@ -5,6 +5,8 @@ collections: posts
 date: 2022-01-30
 permalink: /posts/are-transformer-universal-approximators-of-sequence-to-sequence-functions
 use_math: true
+math: true
+lang: ko
 toc:      true
 toc_sticky: true
 categories:

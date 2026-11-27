@@ -9,6 +9,7 @@
 <link rel="shortcut icon" href="{{ base_path }}/assets/icon/favicon.ico">
 <link rel="manifest" href="{{ base_path }}/assets/icon/site.webmanifest">
 
+{% if page.math or content contains 'type="math/tex' %}
 <script type="text/x-mathjax-config"> MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "all" } } }); </script>
 <script type="text/x-mathjax-config">
   MathJax.Hub.Config({
@@ -19,5 +20,6 @@
   });
 </script>
 <script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/latest.js?config=TeX-MML-AM_CHTML' async></script>
+{% endif %}
 
 <!-- end custom head snippets -->

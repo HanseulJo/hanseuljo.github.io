@@ -3,6 +3,7 @@ title: "SGDA with Shuffling: Faster Convergence For Nonconvex-PŁ Minimax Optimi
 collection: publications
 permalink: /publication/sgda-with-shuffling
 date: 2023-02-02
+math: true
 toc: true
 toc_sticky: true
 authors:
@@ -22,10 +23,12 @@ categories:
     - ICLR
     - KAIA
 tags:
-    - minimax optimization
-    - SGDA
-    - without-replacement sampling
-    - shuffling-based
+    - Optimization
+    - Minimax Optimization
+    - Multifacetedness
+    - Stochastic Gradient Descent-Ascent (SGDA)
+    - Without-Replacement Sampling
+    - Shuffling
 ---
 <!-- markdownlint-disable MD033 -->
 
@@ -46,7 +49,9 @@ I thank Jaeyoung Cha for pinpointing the typo below:
 
 ## Slides
 
-<iframe src="https://www.slideshare.net/slideshow/embed_code/key/4Cis8oNxKBvoq3" width="960" height="540" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; max-width: 100%;" allowfullscreen> </iframe> <div style="margin-bottom:5px"> </div>
+<iframe title="Presentation slides" loading="lazy" src="https://www.slideshare.net/slideshow/embed_code/key/4Cis8oNxKBvoq3" width="960" height="540" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; max-width: 100%;" allowfullscreen> </iframe> <div style="margin-bottom:5px"> </div>
+
+<p class="embed-link"><a href="https://www.slideshare.net/slideshow/embed_code/key/4Cis8oNxKBvoq3">Open slides</a></p>
 
 ## Keywords
 
@@ -55,3 +60,5 @@ Stochastic gradient descent-ascent(SGDA), without-replacement sampling, Random r
 ## Read the Full Paper
 
 <object data="{{ page.pdf }}" width="960" height="1000" type='application/pdf'></object>
+
+<p class="embed-link"><a href="{{ page.pdf }}">Open paper PDF</a></p>

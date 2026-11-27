@@ -3,6 +3,7 @@ title: "Arithmetic Transformers Can Length-Generalize in Both Operand Length and
 collection: publications
 permalink: /publication/Position-Coupling-Scratchpad
 date: 2025-01-23
+math: true
 toc: true
 toc_sticky: true
 authors:
@@ -22,9 +23,10 @@ doi: "10.48550/arXiv.2410.15787"
 scholar: "W7OEmFMy1HYC"
 categories: 
     - ICLR
-    - Arxiv
+    - ArXiv
 tags:
     - Transformers
+    - Generalizability
     - Length Generalization
     - Position Coupling
     - Scratchpad
@@ -59,9 +61,13 @@ Transformers often struggle with *length generalization*, meaning they fail to g
 
 ## Slides
 
-<iframe src="https://iclr.cc/media/iclr-2025/Slides/28933.pdf" width="960" height="540" style="max-width: 100%;"> </iframe>
+<iframe title="Presentation slides" loading="lazy" src="https://iclr.cc/media/iclr-2025/Slides/28933.pdf" width="960" height="540" style="max-width: 100%;"> </iframe>
+
+<p class="embed-link"><a href="https://iclr.cc/media/iclr-2025/Slides/28933.pdf">Open slides</a></p>
 For mobile: [**View PDF**](https://iclr.cc/media/iclr-2025/Slides/28933.pdf)
 
 ## Read the Full Paper
 
 <object data="{{ page.pdf }}" width="960" height="1000" type='application/pdf'></object>
+
+<p class="embed-link"><a href="{{ page.pdf }}">Open paper PDF</a></p>

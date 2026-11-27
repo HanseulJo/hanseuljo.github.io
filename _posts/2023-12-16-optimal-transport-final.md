@@ -19,6 +19,8 @@ tags:
 
 <!-- markdownlint-disable MD033 -->
 <object data="/files/courseworks/Optimal_Transport_Final_Essay.pdf" width="960" height="1000" type='application/pdf'></object>
+
+<p class="embed-link"><a href="/files/courseworks/Optimal_Transport_Final_Essay.pdf">Open PDF</a></p>
 For mobile: [**View PDF**](/files/courseworks/Optimal_Transport_Final_Essay.pdf)
 
 ## Abstract

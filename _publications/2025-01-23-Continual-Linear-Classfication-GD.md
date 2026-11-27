@@ -21,11 +21,13 @@ doi: "10.48550/arXiv.2504.12712"
 scholar: "WF5omc3nYNoC"
 categories: 
     - ICLR
-    - Arxiv
+    - ArXiv
     - KAIA
 tags:
     - Continual Learning
     - Sequential Learning
+    - Adaptability
+    - Optimization
     - Gradient Descent
     - Linear Classification
     - Convergence
@@ -43,9 +45,13 @@ We study continual learning on multiple linear classification tasks by sequentia
 
 ## Slides
 
-<iframe src="https://iclr.cc/media/iclr-2025/Slides/30455.pdf" width="960" height="540" style="max-width: 100%;"> </iframe>
+<iframe title="Presentation slides" loading="lazy" src="https://iclr.cc/media/iclr-2025/Slides/30455.pdf" width="960" height="540" style="max-width: 100%;"> </iframe>
+
+<p class="embed-link"><a href="https://iclr.cc/media/iclr-2025/Slides/30455.pdf">Open slides</a></p>
 For mobile: [**View PDF**](https://iclr.cc/media/iclr-2025/Slides/30455.pdf)
 
 ## Read the Full Paper
 
 <object data="{{ page.pdf }}" width="960" height="1000" type='application/pdf'></object>
+
+<p class="embed-link"><a href="{{ page.pdf }}">Open paper PDF</a></p>

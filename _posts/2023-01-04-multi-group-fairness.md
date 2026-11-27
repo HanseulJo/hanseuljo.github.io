@@ -17,6 +17,8 @@ tags:
 
 <!-- markdownlint-disable MD033 -->
 <object data="/files/group_meeting/GroupMeeting230104_HSCho_MultiGroupFairness.pdf" width="960" height="540" type='application/pdf'></object>
+
+<p class="embed-link"><a href="/files/group_meeting/GroupMeeting230104_HSCho_MultiGroupFairness.pdf">Open slides PDF</a></p>
 For mobile: [**View PDF**](/files/group_meeting/GroupMeeting230104_HSCho_MultiGroupFairness.pdf)
 
 ## Main References
