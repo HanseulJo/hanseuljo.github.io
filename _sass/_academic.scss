@@ -42,6 +42,7 @@
 }
 
 .site-nav,
+.home-actions,
 .entry-resources,
 .entry-links ul,
 .archive-links {
@@ -108,6 +109,7 @@
   margin-top: 0.7rem;
 }
 
+#main.home,
 #main.site-archive {
   max-width: $academic-width;
   margin: 0 auto;
@@ -115,11 +117,165 @@
   animation: none;
 }
 
+.home h1,
+.home h2,
 .site-archive h1,
 .site-archive h2,
 .page .page__title {
   font-family: $header-font-family;
   letter-spacing: -0.02em;
+}
+
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding: clamp(2.5rem, 6vw, 4.2rem) 0;
+}
+
+.home-intro h1 {
+  margin: 0 0 0.6em;
+  font-size: clamp(2.5rem, 6vw, 4.4rem);
+  line-height: 1;
+}
+
+.home-intro h1 span {
+  display: inline-block;
+  color: $academic-muted;
+  font: 500 0.4em/1.35 $sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.home-intro__bio {
+  max-width: $academic-reading-width;
+  line-height: 1.65;
+}
+
+.home-intro__bio p { margin: 0 0 0.8em; }
+
+.home-portrait {
+  width: 100%;
+  height: auto;
+  border-radius: 0.35rem;
+}
+
+.home-actions { margin-top: 1.35rem; }
+
+.home-actions a {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid $academic-rule;
+  border-radius: 0.25rem;
+  color: $HSCho-1;
+  font-size: 1.25rem;
+  text-decoration: none;
+
+  &:hover { border-color: $HSCho-1; }
+}
+
+.home-actions .home-action-primary {
+  border-color: $HSCho-1;
+  color: #fff;
+  background: $HSCho-1;
+
+  &:hover { background: $link-color; }
+}
+
+.home-section {
+  border-top: 1px solid $academic-rule;
+  padding: clamp(1.8rem, 5vw, 3.3rem) 0;
+}
+
+.home-section h2 {
+  margin: 0 0 0.65em;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  line-height: 1.12;
+}
+
+.home-section__intro {
+  max-width: $academic-reading-width;
+  margin: 0 0 1.5rem;
+  color: $academic-muted;
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: bold;
+  text-underline-offset: 0.2em;
+}
+
+.home-updates {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(1rem, 4vw, 3rem);
+}
+
+.news-list,
+.recent-writing {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid $academic-rule;
+  }
+
+  time {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: $academic-muted;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.news-type {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: $HSCho-1;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+.legacy-fragment {
+  display: block;
+  height: 0;
+}
+
+@media (max-width: 46rem) {
+  .home-updates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-intro {
+    grid-template-columns: minmax(0, 1fr) 5rem;
+    grid-template-areas:
+      "name portrait"
+      "bio bio"
+      "actions actions";
+    gap: 1.1rem;
+  }
+
+  .home-intro__text { display: contents; }
+
+  .home-intro h1 {
+    grid-area: name;
+    margin: 0;
+    font-size: clamp(2rem, 8vw, 2.5rem);
+  }
+
+  .home-portrait { grid-area: portrait; }
+  .home-intro__bio { grid-area: bio; }
+  .home-actions { grid-area: actions; margin: 0; gap: 0 0.3rem; }
 }
 
 .site-archive > .archive {
@@ -204,6 +360,27 @@
 }
 
 .publication-entry__body { min-width: 0; }
+
+.publication-entry--with-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(0.9rem, 3vw, 2rem);
+}
+
+.publication-figure {
+  width: 100%;
+  height: auto;
+  padding: 0.35rem;
+  background: #fff;
+  border: 1px solid $academic-rule;
+  border-radius: 0.25rem;
+}
+
+@media (max-width: 33rem) {
+  .publication-entry--with-figure { grid-template-columns: minmax(0, 1fr); }
+  .publication-figure { max-width: 15rem; }
+}
 
 .entry-title {
   margin: 0 0 0.25rem;

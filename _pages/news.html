@@ -1,0 +1,15 @@
+---
+layout: archive
+title: News and activities
+description: Announcements about Hanseul Cho’s research, reviewing, workshops, and research visits.
+permalink: /news/
+author_profile: false
+archive_variant: true
+---
+{% assign years = site.data.news | group_by_exp: 'item', 'item.month | slice: 0, 4' %}
+{% for year in years %}
+  <section class="archive-group" aria-labelledby="news-{{ year.name }}">
+    <h2 id="news-{{ year.name }}">{{ year.name }}</h2>
+    {% include news-list.html items=year.items show_type=true %}
+  </section>
+{% endfor %}

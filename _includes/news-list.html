@@ -1,0 +1,12 @@
+<ol class="news-list">
+  {% for item in include.items limit:include.limit %}
+    {% assign date = item.month | append: '-01' %}
+    <li>
+      <time datetime="{{ item.month }}">{{ date | date: "%b %Y" }}</time>
+      <div>
+        {% if include.show_type %}<span class="news-type">{{ item.type }}</span>{% endif %}
+        {{ item.text }}
+      </div>
+    </li>
+  {% endfor %}
+</ol>

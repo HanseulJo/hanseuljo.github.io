@@ -1,0 +1,62 @@
+- title: Stronger Lower Bounds
+  featured: /publication/lower-bound-acceleration-GD
+  figure: /assets/img/lower-bound-acceleration-gd/selected-figure.png
+  figure_width: 800
+  figure_height: 224
+  figure_alt: Comparison of lower and upper bounds for anytime and non-anytime gradient descent.
+
+- title: Characterizing Pattern Matching
+  featured: /publication/coverage-principle
+  figure: /assets/img/coverage-principle/selected-figure.png
+  figure_width: 800
+  figure_height: 190
+  figure_alt: Diagram connecting functional equivalence observations to coverage in a substitution graph.
+
+- title: Continual Linear Classification
+  featured: /publication/Continual-Linear-Classfication-GD
+  figure: /assets/img/continual-linear-classification-gd/3d_toy_param.png
+  figure_width: 710
+  figure_height: 666
+  figure_alt: Three-dimensional toy example comparing parameter trajectories for single-task, joint, and continual training.
+
+- title: Arithmetic Transformers
+  featured: /publication/Position-Coupling-Scratchpad
+  figure: /assets/img/position-coupling-scratchpad/Poco_FIRE_NoPE_multiadd.png
+  figure_width: 2700
+  figure_height: 1650
+  figure_alt: Heatmaps comparing accuracy as operand length and count increase, with and without scratchpads.
+
+- title: Generalizability
+  featured: /publication/Position-Coupling
+  figure: /assets/img/position-coupling/PositionCouplingForAddition.png
+  figure_width: 6209
+  figure_height: 1367
+  figure_alt: Diagram showing how position coupling assigns shared positions to digits of the same significance in addition.
+
+- title: Multifacetedness
+  featured: /publication/Alex-GDA
+  figure: /assets/img/alex-gda/minimax-experiment.png
+  figure_width: 640
+  figure_height: 284
+  figure_alt: Convergence curves and update trajectories for Sim-GDA, Alt-GDA, and Alex-GDA in a quadratic minimax experiment.
+
+- title: Fair Streaming PCA
+  featured: /publication/fair-streaming-pca
+  figure: /assets/img/fair-streaming-pca/main_fig_2.png
+  figure_width: 2058
+  figure_height: 762
+  figure_alt: Diagram comparing a fair streaming PCA projection with a projection that retains group separation.
+
+- title: Adaptability
+  featured: /publication/PLASTIC
+  figure: /assets/img/plastic/intro_figure.png
+  figure_width: 5021
+  figure_height: 1134
+  figure_alt: Bar charts of input and label plasticity and results on Atari 100k and the DMC Suite.
+
+- title: SGDA with Shuffling
+  featured: /publication/sgda-with-shuffling
+  figure: /assets/img/sgda-with-shuffling/selected-figure.png
+  figure_width: 375
+  figure_height: 269
+  figure_alt: Numerical experiment comparing convergence for SGDA with replacement and SGDA with random reshuffling.
