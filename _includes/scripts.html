@@ -4,6 +4,9 @@
 {% if page.archive_search %}
   <script src="{{ '/assets/js/archive-search.js' | relative_url }}" defer></script>
 {% endif %}
+{% if page.layout == 'home' %}
+  <script src="{{ '/assets/js/publication-cloud.js' | relative_url }}" defer></script>
+{% endif %}
 
 {% include analytics.html %}
 {% include /comments-providers/scripts.html %}

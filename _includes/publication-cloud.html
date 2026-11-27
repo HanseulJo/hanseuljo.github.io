@@ -1,0 +1,25 @@
+{% assign tags = '' | split: ',' %}
+{% for publication in site.publications %}
+  {% assign paper_tags = publication.tags | uniq | compact %}
+  {% assign tags = tags | concat: paper_tags %}
+{% endfor %}
+{% assign topics = tags | sort_natural | group_by_exp: 'tag', 'tag' %}
+{% if topics.size > 0 %}
+  {% assign counts = topics | map: 'size' | uniq | sort %}
+  {% assign largest_count = counts | last %}
+  {% assign count_range = largest_count | minus: 1 | at_least: 1 %}
+  <div class="publication-cloud" data-publication-cloud>
+    <output class="publication-cloud__status" data-cloud-status aria-live="polite">Select a topic to see how many publications use it.</output>
+    <ul id="publication-cloud-tags" aria-label="Publication tags">
+      {% for count in counts reversed %}
+        {% assign matching_topics = topics | where: 'size', count %}
+        {% assign weight = count | minus: 1 | times: 1.0 | divided_by: count_range %}
+        {% assign font_size = weight | times: 1.585 | plus: 0.375 | round: 4 %}
+        {% assign opacity = weight | times: 0.68 | plus: 0.32 %}
+        {% for topic in matching_topics %}
+          <li><button type="button" data-topic-count="{{ topic.size }}" aria-pressed="false" title="{{ topic.size }} {% if topic.size == 1 %}publication{% else %}publications{% endif %}" style="--topic-size: {{ font_size }}rem; --topic-opacity: {{ opacity }}"><span>{{ topic.name | escape }}</span></button></li>
+        {% endfor %}
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
